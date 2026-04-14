@@ -1,0 +1,32 @@
+## OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+## Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+## Node / Hardhat
+**/node_modules/
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+
+## Hardhat build artifacts (optional to commit; keep repo small)
+**/cache/
+**/artifacts/build-info/
+
+## Local DBs / runtime
+**/*.db
+
+## Local env files
+.env
+.env.*
+
+## Archives
+*.zip

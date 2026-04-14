@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-5 col-sm-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="mb-4">Login</h2>
+        <form method="POST" action="{{ url_for('login') }}">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        <p class="mt-3 text-muted small">
+          Demo accounts — <strong>alice</strong> / <strong>bob</strong> (password = username).
+          Admin: <strong>admin</strong> / <strong>admin</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

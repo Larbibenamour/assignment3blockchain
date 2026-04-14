@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h2 class="mb-0">Admin Panel</h2>
+  <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-secondary">← Inventory</a>
+</div>
+
+<!-- Restock -->
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white fw-semibold">Restock Item</div>
+  <div class="card-body">
+    <table class="table table-sm table-hover mb-3">
+      <thead class="table-secondary">
+        <tr>
+          <th>ID</th>
+          <th>Item</th>
+          <th>Price (ETH)</th>
+          <th>Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td class="text-muted small">{{ item.id }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ "%.4f"|format(item.price_eth) }}</td>
+          <td>
+            {% if item.stock == 0 %}
+              <span class="badge bg-danger">Out of stock</span>
+            {% else %}
+              {{ item.stock }}
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" class="text-center text-muted">No items yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <form method="POST" action="{{ url_for('restock') }}" class="row g-3 align-items-end">
+      <div class="col-auto">
+        <label class="form-label small text-muted">Item ID</label>
+        <input type="number" name="item_id" class="form-control" min="0" required
+               placeholder="0" style="width: 90px">
+      </div>
+      <div class="col-auto">
+        <label class="form-label small text-muted">Quantity to Add</label>
+        <input type="number" name="qty" class="form-control" min="1" value="10" required
+               style="width: 90px">
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-warning">Restock</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add New Item -->
+<div class="card shadow-sm">
+  <div class="card-header bg-white fw-semibold">Add New Item</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('add_item') }}" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small text-muted">Name</label>
+        <input type="text" name="name" class="form-control" required placeholder="e.g. Juice">
+      </div>
+      <div class="col-auto">
+        <label class="form-label small text-muted">Price (ETH)</label>
+        <input type="text" name="price_eth" class="form-control" required
+               placeholder="0.001" style="width: 120px">
+      </div>
+      <div class="col-auto">
+        <label class="form-label small text-muted">Initial Stock</label>
+        <input type="number" name="stock" class="form-control" min="1" required
+               style="width: 90px">
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-success">Add Item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

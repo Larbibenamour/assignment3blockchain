@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">Upcoming Events</h2>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Event</th>
+          <th>Date</th>
+          <th>Price (ETH)</th>
+          <th>Available</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ev in events %}
+        <tr>
+          <td class="fw-semibold">{{ ev.name }}</td>
+          <td class="text-muted small">{{ ev.date }}</td>
+          <td>{{ "%.4f"|format(ev.price_eth) }}</td>
+          <td>
+            {% set avail = ev.total_tickets - ev.tickets_sold %}
+            {% if avail > 0 %}
+              <span class="badge bg-success">{{ avail }} left</span>
+            {% else %}
+              <span class="badge bg-danger">Sold out</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if session.get('user_id') is not none and avail > 0 %}
+              <form method="POST" action="{{ url_for('buy') }}" style="display:inline">
+                <input type="hidden" name="event_id" value="{{ ev.id }}">
+                <button type="submit" class="btn btn-sm btn-primary">Buy Ticket</button>
+              </form>
+            {% elif session.get('user_id') is none %}
+              <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-secondary">Login to Buy</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-3">No events yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

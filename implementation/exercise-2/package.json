@@ -1,0 +1,9 @@
+{
+  "name": "exercise-2-ticket-market",
+  "version": "1.0.0",
+  "description": "Event ticket booking dApp — Assignment 3 Exercise 2",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0"
+  }
+}

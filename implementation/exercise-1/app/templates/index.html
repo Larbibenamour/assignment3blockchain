@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">Inventory</h2>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Item</th>
+          <th>Price (ETH)</th>
+          <th>Stock</th>
+          <th>You Own</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td class="text-muted small">{{ item.id }}</td>
+          <td class="fw-semibold">{{ item.name }}</td>
+          <td>{{ "%.4f"|format(item.price_eth) }}</td>
+          <td>
+            {% if item.stock == 0 %}
+              <span class="badge bg-danger">Out of stock</span>
+            {% elif item.stock <= 3 %}
+              <span class="badge bg-warning text-dark">{{ item.stock }} left</span>
+            {% else %}
+              <span class="badge bg-success">{{ item.stock }}</span>
+            {% endif %}
+          </td>
+          <td>{{ item.owned }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-3">No items in the machine.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white fw-semibold">Buy Item</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('buy') }}" class="row g-3 align-items-end">
+      <div class="col-auto">
+        <label class="form-label small text-muted">Item ID</label>
+        <input type="number" name="item_id" class="form-control" min="0" required
+               placeholder="0" style="width: 90px">
+      </div>
+      <div class="col-auto">
+        <label class="form-label small text-muted">Quantity</label>
+        <input type="number" name="qty" class="form-control" min="1" value="1" required
+               style="width: 90px">
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Buy</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

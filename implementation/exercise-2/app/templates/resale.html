@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Resale Market{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">Resale Market</h2>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Ticket ID</th>
+          <th>Event</th>
+          <th>Listed By</th>
+          <th>Resale Price (ETH)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in resale_tickets %}
+        <tr>
+          <td class="text-muted small">#{{ t.id }}</td>
+          <td class="fw-semibold">{{ t.event_name }}</td>
+          <td class="text-muted small font-monospace">{{ t.seller_name }}</td>
+          <td>{{ "%.4f"|format(t.resale_price_eth) }}</td>
+          <td>
+            {% if session.get('user_id') is not none %}
+              <form method="POST" action="{{ url_for('buy_resale_post') }}">
+                <input type="hidden" name="ticket_id" value="{{ t.id }}">
+                <button type="submit" class="btn btn-sm btn-primary">Buy</button>
+              </form>
+            {% else %}
+              <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-secondary">Login to Buy</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-3">No tickets listed for resale.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

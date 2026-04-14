@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h2 class="mb-0">Admin Panel</h2>
+  <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-secondary">← Events</a>
+</div>
+
+<!-- Create Event -->
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white fw-semibold">Create Event</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('create_event') }}" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label small text-muted">Name</label>
+        <input type="text" name="name" class="form-control" required placeholder="e.g. Rock Night">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small text-muted">Date</label>
+        <input type="date" name="date" class="form-control" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small text-muted">Price (ETH)</label>
+        <input type="text" name="price_eth" class="form-control" required placeholder="0.05">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small text-muted">Total Tickets</label>
+        <input type="number" name="total_tickets" class="form-control" min="1" required>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-success w-100">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- All Events -->
+<div class="card shadow-sm">
+  <div class="card-header bg-white fw-semibold">All Events</div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Date</th>
+          <th>Price (ETH)</th>
+          <th>Sold / Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ev in events %}
+        <tr>
+          <td class="text-muted small">{{ ev.id if ev.id is defined else loop.index0 }}</td>
+          <td class="fw-semibold">{{ ev.name }}</td>
+          <td class="text-muted small">{{ ev.date }}</td>
+          <td>{{ "%.4f"|format(ev.price_eth) }}</td>
+          <td>{{ ev.tickets_sold }} / {{ ev.total_tickets }}</td>
+          <td>
+            {% set avail = ev.total_tickets - ev.tickets_sold %}
+            {% if avail > 0 %}
+              <span class="badge bg-success">{{ avail }} available</span>
+            {% else %}
+              <span class="badge bg-danger">Sold out</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-3">No events yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

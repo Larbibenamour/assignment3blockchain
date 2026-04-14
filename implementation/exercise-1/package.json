@@ -1,0 +1,9 @@
+{
+  "name": "exercise-1-vending-machine",
+  "version": "1.0.0",
+  "description": "Vending machine dApp - Assignment 3 Exercise 1",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0"
+  }
+}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}My Tickets{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">My Tickets</h2>
+
+{% if not tickets %}
+  <div class="card shadow-sm">
+    <div class="card-body text-muted">You don't own any tickets yet.</div>
+  </div>
+{% else %}
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Ticket ID</th>
+          <th>Event</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Resale Price</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+        <tr>
+          <td class="text-muted small">#{{ t.id }}</td>
+          <td class="fw-semibold">{{ t.event_name }}</td>
+          <td class="text-muted small">{{ t.event_date }}</td>
+          <td>
+            {% if t.for_sale %}
+              <span class="badge bg-warning text-dark">Listed for resale</span>
+            {% else %}
+              <span class="badge bg-success">Owned</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if t.for_sale %}{{ "%.4f"|format(t.resale_price_eth) }} ETH{% else %}—{% endif %}
+          </td>
+          <td>
+            <div class="d-flex flex-wrap gap-2">
+              <!-- Transfer -->
+              <form method="POST" action="{{ url_for('transfer_ticket', ticket_id=t.id) }}"
+                    class="d-flex gap-1">
+                <input type="text" name="to_user" class="form-control form-control-sm"
+                       placeholder="Username / address" required style="width:150px">
+                <button type="submit" class="btn btn-sm btn-outline-primary">Transfer</button>
+              </form>
+
+              <!-- List / Cancel resale -->
+              {% if not t.for_sale %}
+              <form method="POST" action="{{ url_for('list_resale', ticket_id=t.id) }}"
+                    class="d-flex gap-1">
+                <input type="text" name="resale_price_eth" class="form-control form-control-sm"
+                       placeholder="ETH price" required style="width:90px">
+                <button type="submit" class="btn btn-sm btn-outline-warning">List</button>
+              </form>
+              {% else %}
+              <form method="POST" action="{{ url_for('cancel_resale', ticket_id=t.id) }}">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel listing</button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}
